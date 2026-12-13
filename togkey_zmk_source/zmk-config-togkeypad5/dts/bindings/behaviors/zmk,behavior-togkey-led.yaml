@@ -1,0 +1,3 @@
+description: TogKey persistent LED on/off toggle
+compatible: "zmk,behavior-togkey-led"
+include: zero_param.yaml

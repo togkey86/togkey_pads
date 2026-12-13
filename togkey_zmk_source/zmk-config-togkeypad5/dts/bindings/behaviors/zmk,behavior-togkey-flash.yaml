@@ -1,0 +1,3 @@
+description: TogKey LED confirmation flash
+compatible: "zmk,behavior-togkey-flash"
+include: zero_param.yaml

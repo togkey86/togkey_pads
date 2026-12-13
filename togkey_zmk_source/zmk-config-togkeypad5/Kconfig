@@ -1,0 +1,4 @@
+config TOGKEY_LED_TOGGLE
+    bool "TogKey persistent LED on/off"
+    default y
+    depends on ZMK_RGB_UNDERGLOW
