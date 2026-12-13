@@ -1,0 +1,199 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/rgb.h>
+#include <dt-bindings/zmk/pointing.h>
+
+/ {
+     macros {
+        bluetooth_profile_clear: bluetooth_profile_clear {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &bt BT_CLR>,
+            <&macro_tap &togkey_flash>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+        combo_pairing_layer {
+            timeout-ms = <50>;
+            key-positions = <0 1>;
+            layers = <1>;
+            bindings = <&my_mt1 0 0>;
+        };
+
+        combo_base_layer {
+            timeout-ms = <50>;
+            key-positions = <0 1>;
+            layers = <0>;
+            bindings = <&my_mt 1 0>;
+        };
+    };
+
+    behaviors {
+        togkey_led: togkey_led {
+            compatible = "zmk,behavior-togkey-led";
+            #binding-cells = <0>;
+        };
+
+        togkey_flash: togkey_flash {
+            compatible = "zmk,behavior-togkey-flash";
+            #binding-cells = <0>;
+        };
+
+        td0: media_controls_left {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&kp C_VOLUME_DOWN>, <&kp C_PREVIOUS>, <&none>;
+            display-name = "Media Controls Left";
+        };
+
+        td1: media_controls_right {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&kp C_VOLUME_UP>, <&kp C_NEXT>, <&kp C_PLAY_PAUSE>;
+            display-name = "Media Controls Right";
+        };
+
+        td2: page_turner_controls_left {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LEFT_ARROW>, <&kp DOWN_ARROW>;
+            display-name = "Page Turner Controls Left";
+        };
+
+        td3: page_turner_controls_right {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp RIGHT_ARROW>, <&kp UP_ARROW>;
+            display-name = "Page Turner Controls Right";
+        };
+
+        td4: scroll_controls_up {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <100>;
+            bindings = <&msc SCRL_UP>, <&none>, <&none>;
+            display-name = "Mouse Scroll Up";
+        };
+
+        td5: scroll_controls_down {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <100>;
+            bindings = <&msc SCRL_DOWN>, <&none>, <&none>;
+            display-name = "Mouse Scroll Down";
+        };
+
+        td6: scroll_controls_left {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <100>;
+            bindings = <&msc SCRL_LEFT>, <&none>, <&none>;
+            display-name = "Mouse Scroll Left";
+        };
+
+        td7: scroll_controls_right {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <100>;
+            bindings = <&msc SCRL_RIGHT>, <&none>, <&none>;
+            display-name = "Mouse Scroll Right";
+        };
+
+        combo_taps: combo_taps {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&studio_unlock>, <&togkey_led>;
+        };
+
+        my_mt: bluetooth_layer {
+            compatible = "zmk,behavior-hold-tap";
+            label = "BLUETOOTH_LAYER";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <4000>;
+            quick-tap-ms = <250>;
+            bindings = <&to>, <&combo_taps>;
+            display-name = "Hold to Access Pairing Layer";
+        };
+
+        my_mt1: default_layer {
+            compatible = "zmk,behavior-hold-tap";
+            label = "DEFAULT_LAYER";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <2000>;
+            bindings = <&to>, <&studio_unlock>;
+            display-name = "Hold to go to Default Layer";
+        };
+
+        my_clear: clear_profile_hold {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <2000>;
+            bindings = <&bluetooth_profile_clear>, <&none>;
+            display-name = "Hold to Clear Profile";
+        };
+
+        my_boot: boot_hold {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <2000>;
+            bindings = <&bootloader>, <&none>;
+            display-name = "Hold to go to Bootloader";
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer { // Layer 0
+            display-name = "Default Layer";
+            // -------------------------------------
+            //       |     Page Turner Left    |     Page Turner Right     |
+            bindings = <
+                &td2
+                &td3
+            >;
+        };
+
+        bluetooth_layer { // Layer 1
+            display-name = "Bluetooth Functions";
+            // -------------------------------------
+            //       |     Studio Unlock     |     Clear Bluetooth Profiles    |
+            bindings = <
+                &my_boot 0 0
+                &my_clear 0 0
+            >;
+        };
+
+        user_layer_1 { // Layer 2
+            display-name = "Reserve 1";
+            // -------------------------------------
+            //       |     None     |     None     |
+            bindings = <
+                &none
+                &none
+            >;
+        };
+
+        user_layer_2 { // Layer 3
+            display-name = "Reserve 2";
+            // -------------------------------------
+            //       |     None     |     None     |
+            bindings = <
+                &none
+                &none
+            >;
+        };
+    };
+ };
