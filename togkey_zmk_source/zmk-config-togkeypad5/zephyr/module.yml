@@ -1,3 +1,4 @@
+name: zmk-config-togkeypad5
 build:
   cmake: .
   kconfig: Kconfig
